@@ -15,8 +15,13 @@ nav .link:hover{color:#1f8a5b}
 .lang{font-weight:700;color:#19734c}
 nav a,footer div>a{display:inline-flex;align-items:center;min-height:44px}
 .btn{display:inline-flex;align-items:center;gap:12px;background:#14211b;color:#fff;border-radius:14px;padding:13px 22px;font-weight:600}
-.btn.store{background:#f2f4f3;color:#14211b}
-.close .btn.store{background:#fff}
+.stores p{font-size:14px;font-weight:700;color:#19734c;margin-bottom:8px}
+.stores div{display:flex;flex-wrap:wrap;gap:12px}
+.stores img{height:48px;width:auto}
+.close .stores{text-align:center}
+@media(max-width:700px){.stores div{gap:10px}.stores img{height:44px}}
+.close .stores p{color:inherit}
+.close .stores div{justify-content:center}
 .btn svg{width:24px;height:24px}
 .btn small{display:block;font-size:11px;font-weight:500;opacity:.75;line-height:1.2}
 .btn b{display:block;font-size:19px;line-height:1.2}
