@@ -33,6 +33,7 @@ nav a,footer div>a{display:inline-flex;align-items:center;min-height:44px}
 .stores p{font-size:14px;font-weight:700;color:var(--accent-ink);margin-bottom:8px}
 .stores div{display:flex;flex-wrap:wrap;gap:12px}
 .stores img{height:48px;width:auto}
+.m main :is(h1,h2,.lead,.stores,.note,.signup,.phone,.chip,.premium,.feature li,.versus .row,.faq details,.more){opacity:0}
 .close .stores{text-align:center}
 .signup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end;max-width:460px;margin-top:26px}
 .signup[hidden]{display:none}

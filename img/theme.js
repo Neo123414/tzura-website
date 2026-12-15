@@ -1,4 +1,5 @@
 (function () {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("m");
   var root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)");
   try {
     var saved = localStorage.getItem("tzura.theme");
