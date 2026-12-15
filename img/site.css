@@ -41,6 +41,7 @@ nav a,footer div>a{display:inline-flex;align-items:center;min-height:44px}
 #slides button:hover::before{opacity:.7}
 #slides button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 @media(max-width:899px),(max-height:599px){#slides{display:none}}
+@media(min-width:900px) and (max-width:1240px){.m .legal{padding-inline-end:64px}}
 #consent{position:fixed;inset-inline:16px;bottom:16px;max-width:460px;margin-inline:auto 0;z-index:50;background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:grid;gap:8px}
 #consent p{font-size:14px;line-height:1.5;color:var(--lead)}#consent a{color:var(--accent-ink);text-decoration:underline}
 #consent div{display:flex;gap:10px;margin-top:4px}
