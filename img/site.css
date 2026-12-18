@@ -16,7 +16,11 @@ nav .link:hover{color:var(--accent)}
 nav a,footer div>a{display:inline-flex;align-items:center;min-height:44px}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--btn);color:var(--btn-ink);border-radius:14px;padding:13px 22px;font-weight:600}
 .acct{max-width:440px;padding-block:40px 110px}
-.acct h1{font-size:38px;margin-bottom:28px}
+.acct h1{font-size:38px;margin-bottom:28px;opacity:1!important}
+.acct [hidden]{display:none!important}
+.acct #leave{display:grid;gap:14px;justify-items:start}
+.acct #leave p{margin:0}
+.acct #leave .btn{width:auto;padding-inline:22px}
 .acct form{display:grid;gap:16px;margin-bottom:14px}
 .acct label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .acct input{font:inherit;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -60,6 +64,19 @@ nav a,footer div>a{display:inline-flex;align-items:center;min-height:44px}
 .signup button{font:inherit;font-weight:600;border:0;cursor:pointer;height:48px;justify-content:center}
 .signup button:disabled{opacity:.55}
 .signup input:focus-visible,.signup button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pop{margin:auto;border:0;padding:0;border-radius:24px;background:var(--card);color:var(--ink);max-width:min(420px,calc(100vw - 32px));box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.pop::backdrop{background:rgba(10,20,15,.55)}
+.pop[open]{animation:popin .32s cubic-bezier(.2,.8,.2,1)}
+.pop[open]::backdrop{animation:popfade .32s ease}
+.pop div{padding:34px 28px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
+.pop svg{width:56px;height:56px;color:var(--accent)}
+.pop h2{margin:0;font-size:26px}
+.pop p{margin:0;color:var(--lead);line-height:1.55}
+.pop button{font:inherit;font-weight:600;border:0;cursor:pointer;height:48px;padding-inline:34px;margin-top:6px}
+.pop button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes popfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop[open],.pop[open]::backdrop{animation:none}}
 .signup p{grid-column:1/-1;margin:0}
 .signup .note a{text-decoration:underline}
 .signup .msg{font-weight:700;min-height:1.4em}
