@@ -46,9 +46,21 @@
     var button = document.querySelector(".theme");
     button.hidden = false;
     button.addEventListener("click", function () {
-      root.dataset.theme = current() === "dark" ? "light" : "dark";
-      try { localStorage.setItem("tzura.theme", root.dataset.theme); } catch (e) {}
-      paint();
+      var next = current() === "dark" ? "light" : "dark";
+      function apply() {
+        root.dataset.theme = next;
+        try { localStorage.setItem("tzura.theme", next); } catch (e) {}
+        paint();
+      }
+      // The new theme grows out of the button and takes over the page. No animation for visitors who ask for less motion.
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+      var r = button.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var move = document.startViewTransition(apply);
+      move.ready.then(function () {
+        root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + reach + "px at " + x + "px " + y + "px)"] },
+          { duration: 700, easing: "cubic-bezier(.65,0,.25,1)", pseudoElement: "::view-transition-new(root)" });
+      }, function () {});
     });
     dark.addEventListener("change", paint);
     var stop = document.querySelector(".playpause");
